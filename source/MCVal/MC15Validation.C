@@ -1,3 +1,4 @@
+#include <vector>
 
 // ROOT include(s):
 #include <TChain.h>
@@ -17,6 +18,8 @@
 #include "xAODTruth/TruthParticleContainer.h"
 #include "xAODTruth/TruthEventContainer.h"
 #include "xAODTruth/TruthParticle.h"
+
+using namespace std;
 
 int main() {
 
@@ -49,13 +52,13 @@ int main() {
    TH1D *h_Truthl2phi = new TH1D("h_Truthl2phi","h_Truthl2phi",200,-3.15,3.15);
    TH1D *h_detajj = new TH1D("h_detajj","h_detajj",200,-10,10);
    TH1D *h_mjj = new TH1D("h_mjj","h_mjj",200,0,10000);
-   TNtupleD* events = new TNtupleD("events","events","n_l1:pt_l1:eta_l1:phi_l1:n_l2:pt_l2:eta_l2:phi_l2:m_ll");
+   TNtupleD* events = new TNtupleD("events","events","n_l1:pdgid_l1:e_l1:px_l1:py_l1:pz_l1:pt_l1:eta_l1:phi_l1:n_l2:pdgid_l2:e_l2:px_l2:py_l2:pz_l2:pt_l2:eta_l2:phi_l2:m_ll");
 
    Double_t GeV = 0.001;
 
 
-      Double_t n_l1=0, pt_l1=0, eta_l1=0, phi_l1=0;
-      Double_t n_l2=0, pt_l2=0, eta_l2=0, phi_l2=0;
+      Double_t n_l1=0, pdgid_l1=0, e_l1=0, px_l1=0, py_l1=0, pz_l1=0, pt_l1=0, eta_l1=0, phi_l1=0;
+      Double_t n_l2=0, pdgid_l2=0, e_l2=0, px_l2=0, py_l2=0, pz_l2=0, pt_l2=0, eta_l2=0, phi_l2=0;
       Double_t m_ll=0;
 
    // Loop over the input file(s):
@@ -74,7 +77,9 @@ int main() {
       RETURN_CHECK( APP_NAME, event.retrieve( mc_particle, "TruthParticles" ) );
       if (entry%1000 == 0) Info( APP_NAME, "Event Number: %i", static_cast< int >( entry ));
 
-      n_l1=0; pt_l1=-999; eta_l1=-999; phi_l1=-999; n_l2=0; pt_l2=-999; eta_l2=-999; phi_l2=-999; m_ll=-999;
+      n_l1=0; pdgid_l1=-999; e_l1=-999; px_l1=-999; py_l1=-999; pz_l1=-999; pt_l1=-999; eta_l1=-999; phi_l1=-999;
+      n_l2=0; pdgid_l2=-999; e_l2=-999; px_l2=-999; py_l2=-999; pz_l2=-999; pt_l2=-999; eta_l2=-999; phi_l2=-999;
+      m_ll=-999;
 
 //      std::cout << "EVENT " << entry << std::endl;
 
@@ -88,13 +93,23 @@ int main() {
         if(isMuon)
         {
             n_l1++;
+            pdgid_l1=PDG_ID;
+            e_l1=(*truth)->e()*GeV;
+            px_l1=(*truth)->px()*GeV;
+            py_l1=(*truth)->py()*GeV;
+            pz_l1=(*truth)->pz()*GeV,
             pt_l1=(*truth)->pt()*GeV;
             eta_l1=(*truth)->eta();
             phi_l1=(*truth)->phi();
         }
-        if(isAntiMuon)
+        else if(isAntiMuon)
         {
             n_l2++;
+            pdgid_l2=PDG_ID;
+            e_l2=(*truth)->e()*GeV;
+            px_l2=(*truth)->px()*GeV;
+            py_l2=(*truth)->py()*GeV;
+            pz_l2=(*truth)->pz()*GeV,
             pt_l2=(*truth)->pt()*GeV;
             eta_l2=(*truth)->eta();
             phi_l2=(*truth)->phi();
@@ -156,17 +171,19 @@ int main() {
 
    m_ll=sqrt(fabs(2*pt_l1*pt_l2*(cosh(eta_l1-eta_l2)-cos(phi_l1-phi_l2))));
 
-   events->Fill(n_l1,pt_l1,eta_l1,phi_l1,n_l2,pt_l2,eta_l2,phi_l2,m_ll);
+   vector<double> fill{n_l1,pdgid_l1,e_l1,px_l1,py_l1,pz_l1,pt_l1,eta_l1,phi_l1,n_l2,pdgid_l2,e_l2,px_l2,py_l2,pz_l2,pt_l2,eta_l2,phi_l2,m_ll};
+
+   events->Fill(&fill[0]);
 
    //if (eta1e*eta2e==0) std::cout << " Problem with leptons! "  << std::endl; 
    //else std::cout << " Got 2 leptons "  << std::endl;
 
    }
 
-   TFile *savefile = new TFile("../Histos.root","RECREATE");     
+   TFile *savefile = new TFile("../events.root","RECREATE");     
 
    events->Write();
-
+/*
    h_TruthVMass->Write(); 
    h_TruthVpT->Write(); 
    h_TruthVeta->Write(); 
@@ -184,7 +201,7 @@ int main() {
 
    h_detajj->Write();
    h_mjj->Write();
-     
+*/     
    savefile->Close();
 
    // Return gracefully:

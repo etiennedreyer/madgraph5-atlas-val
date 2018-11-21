@@ -7,6 +7,23 @@ from MadGraphControl.MadGraphUtils import *
 
 nevents = 10000
 mode = 0
+mass=0.500000e+03
+coupling=1.0
+
+JOname = runArgs.jobConfig[0]
+
+matches = re.search("M([0-9]+).*\.py", JOname)
+if matches is None:
+    raise RuntimeError("Cannot find mass string.")
+else:
+    mass = float(matches.group(1))
+
+matches = re.search("l([0-9]_[0-9]+)\.py", JOname)
+if matches is None:
+    raise RuntimeError("Cannot find coupling string.")
+else:
+    coupling = float(matches.group(1).replace("_", "."))
+
 
 test=[999999]
 
@@ -28,10 +45,6 @@ if hasattr(runArgs, 'ecmEnergy'):
     beamEnergy = runArgs.ecmEnergy / 2.
 else:
     raise RuntimeError("No center of mass energy found.")
-
-mass=0.500000e+03
-branching=1.0
-coupling=1.0
 
 process_dir = new_process()
 extras = {'pdlabel': "'lhapdf'",
@@ -64,8 +77,6 @@ else:
     for line in oldcard:
         if 'mLQ' in line:
             newcard.write('  9000002 %e # mLQ\n' % (mass))
-        #elif 'mu-' in line:
-        #    newcard.write('  DECAY  13 %e # mu- : 0.0 \n' % (branching))
         elif 'gbmuL' in line:
             newcard.write('    2 %e # gbmuL' % (coupling))
         else:
