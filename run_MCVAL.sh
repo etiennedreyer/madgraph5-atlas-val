@@ -7,7 +7,7 @@ make clean
 make
 
 #JO loop
-for channel in 'ee'; do
+for channel in 'mumu' 'ee'; do
     for mass in '500' '1000' '3000'; do
 
         #Run validation
