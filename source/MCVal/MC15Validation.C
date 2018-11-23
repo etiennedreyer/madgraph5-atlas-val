@@ -2,6 +2,7 @@
 
 // ROOT include(s):
 #include <TChain.h>
+#include <TString.h>
 #include <TError.h>
 #include <TH1D.h>
 #include <TNtupleD.h>
@@ -21,7 +22,9 @@
 
 using namespace std;
 
-int main() {
+int main(int argc, char* argv[])
+//int main()
+{
 
    // The application's name:
    static const char* APP_NAME = "MC15Validation";
@@ -29,9 +32,11 @@ int main() {
    // Initialise the environment for xAOD reading:
    RETURN_CHECK( APP_NAME, xAOD::Init( APP_NAME ) );
 
+   TString file = argc == 2 ? string(argv[1]) : "DAOD_TRUTH0.TRUTH.root";
+
    // Create a TChain with the input file(s):
    TChain chain( "CollectionTree" );
-   chain.Add( "../DAOD_TRUTH0.TRUTH.root" );
+   chain.Add( TString(file) );
 
    // Create a TEvent object with this TChain as input:
    //xAOD::TEvent event;
@@ -89,8 +94,10 @@ int main() {
 	Int_t Status = (*truth)->status();
         bool isMuon = PDG_ID==13 && Status==23;
         bool isAntiMuon = PDG_ID==-13 && Status==23;
+        bool isElectron = PDG_ID==11 && Status==23;
+        bool isAntiElectron = PDG_ID==-11 && Status==23;
 
-        if(isMuon)
+        if(isMuon or isElectron)
         {
             n_l1++;
             pdgid_l1=PDG_ID;
@@ -102,7 +109,7 @@ int main() {
             eta_l1=(*truth)->eta();
             phi_l1=(*truth)->phi();
         }
-        else if(isAntiMuon)
+        else if(isAntiMuon or isAntiElectron)
         {
             n_l2++;
             pdgid_l2=PDG_ID;
@@ -180,7 +187,7 @@ int main() {
 
    }
 
-   TFile *savefile = new TFile("../events.root","RECREATE");     
+   TFile *savefile = new TFile("events.root","RECREATE");
 
    events->Write();
 /*

@@ -8,7 +8,11 @@ from MadGraphControl.MadGraphUtils import *
 nevents = 10000
 mode = 0
 mass=0.500000e+03
-coupling=1.0
+channel="mumu"
+gsmuL=-1
+gseL=-1
+gbmuL=-1
+gbeL=-1
 
 JOname = runArgs.jobConfig[0]
 
@@ -18,23 +22,42 @@ if matches is None:
 else:
     mass = float(matches.group(1))
 
-matches = re.search("l([0-9]_[0-9]+)\.py", JOname)
-if matches is None:
-    raise RuntimeError("Cannot find coupling string.")
-else:
-    coupling = float(matches.group(1).replace("_", "."))
+if "sbLQmumu" in JOname:
+    channel="mumu"
+    gsmuL=1.0
+    gseL=0.0
+    gbmuL=1.0
+    gbeL=0.0
 
+elif "sbLQee" in JOname:
+    channel="ee"
+    gsmuL=0.0
+    gseL=1.0
+    gbmuL=0.0
+    gbeL=1.0
+
+else:
+    raise RuntimeError("Cannot find coupling string.")
 
 test=[999999]
 
 fcard = open('proc_card_mg5.dat','w')
-if runArgs.runNumber in test:
+if runArgs.runNumber in test and channel=="mumu":
     fcard.write("""
     import model VectorLQ_U1_UFO\n
     define p = p b b~
     define j = j b b~
     generate p p > mu+ mu- NP==2
-    output DrellYan""")
+    output VectorLQSingleProduction""")
+    fcard.close()
+
+elif runArgs.runNumber in test and channel=="ee":
+    fcard.write("""
+    import model VectorLQ_U1_UFO\n
+    define p = p b b~
+    define j = j b b~
+    generate p p > e+ e- NP==2
+    output VectorLQSingleProduction""")
     fcard.close()
 
 else:
@@ -78,7 +101,13 @@ else:
         if 'mLQ' in line:
             newcard.write('  9000002 %e # mLQ\n' % (mass))
         elif 'gbmuL' in line:
-            newcard.write('    2 %e # gbmuL' % (coupling))
+            newcard.write('    2 %e # gbmuL\n' % (gbmuL))
+        elif 'gbeL' in line:
+            newcard.write('    3 %e # gbeL\n' % (gbeL))
+        elif 'gsmuL' in line:
+            newcard.write('    4 %e # gsmuL\n' % (gsmuL))
+        elif 'gseL' in line:
+            newcard.write('    5 %e # gseL\n' % (gseL))
         else:
             newcard.write(line)
     oldcard.close()
