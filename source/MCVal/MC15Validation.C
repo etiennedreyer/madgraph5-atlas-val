@@ -23,6 +23,7 @@
 
 using namespace std;
 
+void RenormalizeHistByBinWidth(TH1D* hist, bool undo);
 TCanvas* plotter(TNtupleD* tuple, TString var, TString cond = "", double min=999, double max=-999);
 
 int main(int argc, char* argv[])
@@ -144,7 +145,36 @@ int main(int argc, char* argv[])
    // Return gracefully:
    return 0;
 }
- 
+
+void RenormalizeHistByBinWidth(TH1D* hist, bool undo)
+{
+    vector<double> binEdges;
+    vector<double> binCenters;
+    vector<double> weights;
+    vector<double> errors;
+
+    for (int i=1; i <= hist->GetXaxis()->GetNbins(); i++)
+    {
+        binEdges.push_back(hist->GetXaxis()->GetBinLowEdge(i));
+        binCenters.push_back(hist->GetXaxis()->GetBinCenter(i));
+        if(undo)
+        {
+            weights.push_back( hist->GetBinContent(i)*hist->GetXaxis()->GetBinWidth(i) );
+            errors.push_back(hist->GetBinError(i-1)*hist->GetXaxis()->GetBinWidth(i) );
+        }
+        else
+        {
+            weights.push_back( hist->GetBinContent(i) / hist->GetXaxis()->GetBinWidth(i) );
+            errors.push_back(hist->GetBinError(i-1) / hist->GetXaxis()->GetBinWidth(i) );
+        }
+    }
+
+    binEdges.push_back(hist->GetXaxis()->GetBinUpEdge(hist->GetXaxis()->GetNbins()));
+    hist->Reset();
+    hist->FillN(binCenters.size(),&binCenters[0],&weights[0]);
+    hist->SetError(&errors[0]);
+}
+
 TCanvas* plotter(TNtupleD* tuple, TString var, TString cond, double min, double max)
 {
     TCanvas* can = new TCanvas("can_"+var,"can_"+var,800,600);
@@ -153,7 +183,9 @@ TCanvas* plotter(TNtupleD* tuple, TString var, TString cond, double min, double 
     if(n==0) cout << "empty!" << endl;
 
     TH1D* hist1 = (TH1D*)tuple->GetHistogram();
+    hist1->SetName(var);
     hist1->GetXaxis()->SetTitle(var);
+    RenormalizeHistByBinWidth(hist1,false);
     if(min<max) hist1->GetXaxis()->SetLimits(min,max);
     hist1->Draw("h");
 
