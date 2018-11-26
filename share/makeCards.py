@@ -31,6 +31,11 @@ channellabel={
               "mumu": "#mu#mu",
               "ee": "ee",
              }
+linecolor={
+           "500":  8,
+           "1000": 9,
+           "3000": 2,
+          }
 
 for channel in channels:
     for mass in masses:
@@ -44,9 +49,9 @@ for channel in channels:
             f.write("titlex: %s\n" % (titlex[var] if var in titlex else var))
             f.write("minx: %s\n" % (minx[var] if var in minx else "0"))
             f.write("maxx: %s\n" % (maxx[var] if var in maxx else "4000"))
-            f.write("miny: 0.1\n")
-            f.write("maxy: 5000\n")
-            f.write("linecolor: 2\n")
+            f.write("miny: 0.5\n")
+            f.write("maxy: 50000\n")
+            f.write("linecolor: %s\n" % (linecolor[mass] if mass in linecolor else "2"))
             f.write("atlas: Simulation\n")
             f.write("atlasx: 0.6\n")
             f.write("latex: t-chan LQ_{U1}(%s GeV) \\rightarrow %s\n" % (mass, channellabel[channel]))
