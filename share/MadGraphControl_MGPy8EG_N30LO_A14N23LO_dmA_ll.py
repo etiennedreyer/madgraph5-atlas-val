@@ -8,8 +8,20 @@ import model DMsimp_s_spin1 -modelname
 
 define p = g u c d s b u~ c~ d~ s~ b~
 define j = g u c d s b u~ c~ d~ s~ b~
-generate p p > Y1 > j j 
+""")
 
+if   "ee" in runArgs.jobConfig[0]:
+    fcard.write("""
+    generate p p > Y1 > e+ e-
+    """)
+elif "mumu" in runArgs.jobConfig[0]:
+    fcard.write("""
+    generate p p > Y1 > mu+ mu-
+    """)
+else:
+    raise RuntimeError("No dilepton channel specified.")
+
+fcard.write("""
 output -f
 """)
 fcard.close()
@@ -28,7 +40,7 @@ extras = {'lhe_version':'2.0',
           'pdlabel'    : "'lhapdf'",
           'lhaid'      : 263000,
           'ickkw'      : 1,
-	  'xptj'       : xptj,
+	  #'xptj'       : xptj,
           'etaj'       : 5 }
 
 #from https://twiki.cern.ch/twiki/bin/viewauth/AtlasProtected/MadGraph5aMCatNLOForAtlas#Problems_with_run_card_dat_in_ne    
@@ -62,6 +74,10 @@ else:
             newcard.write('   8 %e # gVd33 \n'%(gVd33))
         elif '# gVu33' in line:
             newcard.write('   9 %e # gVu33 \n'%(gVu33))
+        elif '# gVl11' in line:
+            newcard.write('   10 %e # gVl11 \n'%(gVl11))
+        elif '# gVl22' in line:
+            newcard.write('   11 %e # gVl22 \n'%(gVl22))
         elif '# gAd11' in line:
             newcard.write('   13 %e # gAd11 \n'%(gAd11))
         elif '# gAu11' in line:
@@ -74,6 +90,10 @@ else:
             newcard.write('   17 %e # gAd33 \n'%(gAd33))
         elif '# gAu33' in line:
             newcard.write('   18 %e # gAu33 \n'%(gAu33))
+        elif '# gAl11' in line:
+            newcard.write('   10 %e # gAl11 \n'%(gAl11))
+        elif '# gAl22' in line:
+            newcard.write('   11 %e # gAl22 \n'%(gAl22))
         elif ' MY1 ' in line:
             newcard.write('   5000001 %e # MY1 \n'%(MY1))
         elif 'DECAY 5000001' in line :
@@ -94,10 +114,11 @@ generate(run_card_loc='run_card.dat',param_card_loc='param_card.dat',mode=0,njob
 
 arrange_output(run_name=runName,proc_dir=process_dir,outputDS=runName+'._00001.events.tar.gz')                                                                          
                                                                                                                                                                         
-#### Shower                                                                                                                                                             
-evgenConfig.description = "Wimp dmA mediator from DMSimp, ptj>"+str(xptj)+" GeV"
+#### Shower
+#evgenConfig.description = "Wimp dmA mediator from DMSimp, ptj>"+str(xptj)+" GeV"
+evgenConfig.description = "Wimp dmA mediator from DMSimp"
 evgenConfig.keywords = ["exotic","BSM"]
-evgenConfig.process = "pp > Y1 > j j"
+evgenConfig.process = "pp > Y1 > ll"
 evgenConfig.inputfilecheck = runName                                                                                                                                    
 runArgs.inputGeneratorFile=runName+'._00001.events.tar.gz'                                                                                                              
 evgenConfig.contact = ["Marie-Helene Genest <mgenest@cern.ch>"]
