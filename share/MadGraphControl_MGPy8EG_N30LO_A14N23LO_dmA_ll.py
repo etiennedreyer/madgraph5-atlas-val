@@ -57,43 +57,44 @@ elif os.access('param_card.dat',os.R_OK):
 else:
     oldcard = open('MadGraph_param_card_DMsimp_s_spin1.dat','r')
     newcard = open('param_card.dat','w')
+
     for line in oldcard:
         if '# gVXd' in line:
             newcard.write('   2 %e # gVXd \n'%(gVXd))
         elif '# gAXd' in line:
             newcard.write('   3 %e # gAXd \n'%(gAXd))
-        elif '# gVd11' in line:
-            newcard.write('   4 %e # gVd11 \n'%(gVd11))
-        elif '# gVu11' in line:
-            newcard.write('   5 %e # gVu11 \n'%(gVu11))
-        elif '# gVd22' in line:
-            newcard.write('   6 %e # gVd22 \n'%(gVd22))
-        elif '# gVu22' in line:
-            newcard.write('   7 %e # gVu22 \n'%(gVu22))
-        elif '# gVd33' in line:
-            newcard.write('   8 %e # gVd33 \n'%(gVd33))
-        elif '# gVu33' in line:
-            newcard.write('   9 %e # gVu33 \n'%(gVu33))
+#        elif '# gVd11' in line:
+#            newcard.write('   4 %e # gVd11 \n'%(gVd11))
+#        elif '# gVu11' in line:
+#            newcard.write('   5 %e # gVu11 \n'%(gVu11))
+#        elif '# gVd22' in line:
+#            newcard.write('   6 %e # gVd22 \n'%(gVd22))
+#        elif '# gVu22' in line:
+#            newcard.write('   7 %e # gVu22 \n'%(gVu22))
+#        elif '# gVd33' in line:
+#            newcard.write('   8 %e # gVd33 \n'%(gVd33))
+#        elif '# gVu33' in line:
+#            newcard.write('   9 %e # gVu33 \n'%(gVu33))
         elif '# gVl11' in line:
             newcard.write('   10 %e # gVl11 \n'%(gVl11))
         elif '# gVl22' in line:
             newcard.write('   11 %e # gVl22 \n'%(gVl22))
-        elif '# gAd11' in line:
-            newcard.write('   13 %e # gAd11 \n'%(gAd11))
-        elif '# gAu11' in line:
-            newcard.write('   14 %e # gAu11 \n'%(gAu11))
-        elif '# gAd22' in line:
-            newcard.write('   15 %e # gAd22 \n'%(gAd22))
-        elif '# gAu22' in line:
-            newcard.write('   16 %e # gAu22 \n'%(gAu22))
-        elif '# gAd33' in line:
-            newcard.write('   17 %e # gAd33 \n'%(gAd33))
-        elif '# gAu33' in line:
-            newcard.write('   18 %e # gAu33 \n'%(gAu33))
+#        elif '# gAd11' in line:
+#            newcard.write('   13 %e # gAd11 \n'%(gAd11))
+#        elif '# gAu11' in line:
+#            newcard.write('   14 %e # gAu11 \n'%(gAu11))
+#        elif '# gAd22' in line:
+#            newcard.write('   15 %e # gAd22 \n'%(gAd22))
+#        elif '# gAu22' in line:
+#            newcard.write('   16 %e # gAu22 \n'%(gAu22))
+#        elif '# gAd33' in line:
+#            newcard.write('   17 %e # gAd33 \n'%(gAd33))
+#        elif '# gAu33' in line:
+#            newcard.write('   18 %e # gAu33 \n'%(gAu33))
         elif '# gAl11' in line:
-            newcard.write('   10 %e # gAl11 \n'%(gAl11))
+            newcard.write('   19 %e # gAl11 \n'%(gAl11))
         elif '# gAl22' in line:
-            newcard.write('   11 %e # gAl22 \n'%(gAl22))
+            newcard.write('   20 %e # gAl22 \n'%(gAl22))
         elif ' MY1 ' in line:
             newcard.write('   5000001 %e # MY1 \n'%(MY1))
         elif 'DECAY 5000001' in line :
