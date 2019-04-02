@@ -1,6 +1,6 @@
 
 MXd =   10000. #DM mass
-MY1 =   100. #mediator mass
+MY1 =   500. #mediator mass
 gVXd = 0. #vector coupling to DM
 gAXd = 1. #axial coupling to DM
 gAl11 = 0.    #axial couplings to electrons
