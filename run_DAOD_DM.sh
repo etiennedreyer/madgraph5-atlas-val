@@ -22,7 +22,3 @@ for channel in 'ee' 'mumu'; do
 
     done
 done
-
-#Run validation
-source Setup.sh
-./Run.sh
