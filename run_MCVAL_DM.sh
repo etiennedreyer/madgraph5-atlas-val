@@ -15,7 +15,7 @@ for channel in 'ee' 'mumu'; do
         tag="${channel}_${mass}_${coupling}_DM"
 
         #Run validation
-        ./MC15Validation ../DAOD_TRUTH0_${tag}.TRUTH.root
+        ./MC15Validation ../DAOD_TRUTH0_${tag}.TRUTH.root ${mass} -1 ${coupling} -1
         mv events.root events_DM/events_${tag}.root
 
     done

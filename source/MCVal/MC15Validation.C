@@ -36,7 +36,7 @@ int main(int argc, char* argv[])
    // Initialise the environment for xAOD reading:
    RETURN_CHECK( APP_NAME, xAOD::Init( APP_NAME ) );
 
-   TString file = argc == 2 ? string(argv[1]) : "DAOD_TRUTH0.TRUTH.root";
+   TString file = argc > 1 ? string(argv[1]) : "DAOD_TRUTH0.TRUTH.root";
 
    // Create a TChain with the input file(s):
    TChain chain( "CollectionTree" );
@@ -48,6 +48,15 @@ int main(int argc, char* argv[])
    RETURN_CHECK( APP_NAME, event.readFrom( &chain ) );
 
    vector<TString> eventVec = {"n_l1","pdgid_l1","e_l1","px_l1","py_l1","pz_l1","pt_l1","eta_l1","phi_l1","n_l2","pdgid_l2","e_l2","px_l2","py_l2","pz_l2","pt_l2","eta_l2","phi_l2","m_ll"};
+
+   if(file.Contains("DM") && argc >= 6)
+   {
+       eventVec.push_back("mass");
+       eventVec.push_back("width");
+       eventVec.push_back("gl");
+       eventVec.push_back("xsec");
+   }
+
    TString eventIndex = "";
    for(int i=0; i<eventVec.size(); i++)
    {
@@ -124,6 +133,14 @@ int main(int argc, char* argv[])
    m_ll=sqrt(fabs(2*pt_l1*pt_l2*(cosh(eta_l1-eta_l2)-cos(phi_l1-phi_l2))));
 
    vector<double> fill{n_l1,pdgid_l1,e_l1,px_l1,py_l1,pz_l1,pt_l1,eta_l1,phi_l1,n_l2,pdgid_l2,e_l2,px_l2,py_l2,pz_l2,pt_l2,eta_l2,phi_l2,m_ll};
+
+   if(file.Contains("DM") && argc >= 6)
+   {
+       fill.push_back(atof(TString(argv[2]).ReplaceAll("p",".")));
+       fill.push_back(atof(TString(argv[3]).ReplaceAll("p",".")));
+       fill.push_back(atof(TString(argv[4]).ReplaceAll("p",".")));
+       fill.push_back(atof(TString(argv[5]).ReplaceAll("p",".")));
+   }
 
    events->Fill(&fill[0]);
 
