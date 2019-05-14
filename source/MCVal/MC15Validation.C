@@ -185,7 +185,7 @@ TCanvas* plotter(TNtupleD* tuple, TString var, TString cond, double min, double 
     TH1D* hist1 = (TH1D*)tuple->GetHistogram();
     hist1->SetName(var);
     hist1->GetXaxis()->SetTitle(var);
-    RenormalizeHistByBinWidth(hist1,false);
+    //RenormalizeHistByBinWidth(hist1,false);
     if(min<max) hist1->GetXaxis()->SetLimits(min,max);
     hist1->Draw("h");
 

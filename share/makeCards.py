@@ -1,7 +1,9 @@
 import os
 
-indir="/afs/cern.ch/work/e/edreyer/public/madgraph5atlasval/source/MCVal/"
-outdir="/afs/cern.ch/work/e/edreyer/public/canvascleaner/data/"
+#indir="/afs/cern.ch/work/e/edreyer/public/madgraph5atlasval/source/MCVal/events_normToBinWidth/"
+indir="/afs/cern.ch/work/e/edreyer/public/madgraph5atlasval/source/MCVal/events_normEvents/"
+#outdir="/afs/cern.ch/work/e/edreyer/public/canvascleaner/data/LQcards_normToBinWidth/"
+outdir="/afs/cern.ch/work/e/edreyer/public/canvascleaner/data/LQcards_normEvents/"
 channels=["mumu","ee"]
 masses=["500","1000","3000"]
 #variables=["n_l1","pdgid_l1","e_l1","px_l1","py_l1","pz_l1","pt_l1","eta_l1","phi_l1","n_l2","pdgid_l2","e_l2","px_l2","py_l2","pz_l2","pt_l2","eta_l2","phi_l2","m_ll"]
