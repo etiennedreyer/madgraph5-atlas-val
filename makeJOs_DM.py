@@ -10,7 +10,7 @@ parsedLepCoupling = ""
 
 for bit in name.split("_"):
     if   "mR"  in bit: parsedMedMass     = bit.replace("mR","").replace("p",".")
-    elif "gSM" in bit: parsedLepCoupling = bit.replace("gSM","").replace("p",".")
+    elif "gSM" in bit: parsedLepCoupling = bit.replace("gSM","").replace(".py","").replace("p",".")
 
 if(parsedMedMass == ""):
     print "ERROR: cannot determine mediator mass!"
