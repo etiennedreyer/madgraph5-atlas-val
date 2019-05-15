@@ -34,8 +34,10 @@ if( (not isVector) and ("DMsA" not in name) ):
 
 massDM       = "10000"
 massMediator = parsedMedMass
-gVector_DM   = "1" if isVector else "0"
-gAxial_DM    = "0" if isVector else "1"
+
+### for now setting DM coupling to zero:
+gVector_DM   = "0" #"1" if isVector else "0"
+gAxial_DM    = "0" #"0" if isVector else "1"
 
 gVector_q = "0.1" if isVector else "0"
 
