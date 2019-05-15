@@ -36,7 +36,7 @@ for channel in 'ee' 'mumu'; do
             Generate_tf.py --ecmEnergy=13000. --maxEvents=10000 --runNumber=999999 --firstEvent=1 --randomSeed=123456 --outputEVNTFile=EVNT.root --jobConfig=${jobOptions}
 
         elif [[ $batch == "true" ]]; then
-            cmd="sbatch --time=02:00:00 ${repo}/run_EVNT_batch.sh ${outdir} ${jobOptions} "
+	    cmd="sbatch --time=02:00:00 --account=ctb-stelzer --mem-per-cpu=2048M ${repo}/submit_cedar.sh ${repo} ${outdir} ${jobOptions} "
             echo ${cmd}
             #${cmd}
 
