@@ -9,11 +9,16 @@ asetup 19.2.5.34.2,MCProd,here
 for channel in 'ee' 'mumu'; do
     for mass in '0p5' '1p0' '2p0'; do
 
-        coupling='0p02'
+        coupling='0p01'
 
         tag="${channel}_${mass}_${coupling}_DM"
 
         jobOptions="MC15.999999.MGPy8EG_N30LO_A14N23LO_DMsA_${channel}_mR${mass}_gSM${coupling}.py"
+
+        #If JOs don't exist yet, make them!
+        if [[ ! -f "share/${jobOptions}" ]]; then
+            python makeJOs_DM.py "share/${jobOptions}"
+        fi
 
         #Initialize work area
         mkdir "run_${tag}"
