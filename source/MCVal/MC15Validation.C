@@ -47,7 +47,7 @@ int main(int argc, char* argv[])
    xAOD::TEvent event( xAOD::TEvent::kBranchAccess );
    RETURN_CHECK( APP_NAME, event.readFrom( &chain ) );
 
-   vector<TString> eventVec = {"n_l1","pdgid_l1","e_l1","px_l1","py_l1","pz_l1","pt_l1","eta_l1","phi_l1","n_l2","pdgid_l2","e_l2","px_l2","py_l2","pz_l2","pt_l2","eta_l2","phi_l2","m_ll"};
+   vector<TString> eventVec = {"n_l1","pdgid_l1","status_l1","e_l1","px_l1","py_l1","pz_l1","pt_l1","eta_l1","phi_l1","n_l2","pdgid_l2","status_l2","e_l2","px_l2","py_l2","pz_l2","pt_l2","eta_l2","phi_l2","m_ll"};
 
    if(file.Contains("DM") && argc >= 6)
    {
@@ -71,6 +71,7 @@ int main(int argc, char* argv[])
       Double_t n_l1=0, pdgid_l1=0, e_l1=0, px_l1=0, py_l1=0, pz_l1=0, pt_l1=0, eta_l1=0, phi_l1=0;
       Double_t n_l2=0, pdgid_l2=0, e_l2=0, px_l2=0, py_l2=0, pz_l2=0, pt_l2=0, eta_l2=0, phi_l2=0;
       Double_t m_ll=0;
+      Int_t status_l1=0, status_l2=0;
 
    // Loop over the input file(s):
    const ::Long64_t entries = event.getEntries();
@@ -88,51 +89,57 @@ int main(int argc, char* argv[])
       RETURN_CHECK( APP_NAME, event.retrieve( mc_particle, "TruthParticles" ) );
       if (entry%1000 == 0) Info( APP_NAME, "Event Number: %i", static_cast< int >( entry ));
 
-      n_l1=0; pdgid_l1=-999; e_l1=-999; px_l1=-999; py_l1=-999; pz_l1=-999; pt_l1=-999; eta_l1=-999; phi_l1=-999;
-      n_l2=0; pdgid_l2=-999; e_l2=-999; px_l2=-999; py_l2=-999; pz_l2=-999; pt_l2=-999; eta_l2=-999; phi_l2=-999;
+      n_l1=0; pdgid_l1=-999; status_l1=-999; e_l1=-999; px_l1=-999; py_l1=-999; pz_l1=-999; pt_l1=-999; eta_l1=-999; phi_l1=-999;
+      n_l2=0; pdgid_l2=-999; status_l2=-999; e_l2=-999; px_l2=-999; py_l2=-999; pz_l2=-999; pt_l2=-999; eta_l2=-999; phi_l2=-999;
       m_ll=-999;
 
 //      std::cout << "EVENT " << entry << std::endl;
 
-      for(auto truth = mc_particle->begin(); truth!=mc_particle->end(); ++truth) {
+      //for(auto truth = mc_particle->begin(); truth!=mc_particle->end(); ++truth)
+      for(auto truth : *mc_particle)
+      {
 	
-	Int_t PDG_ID = (*truth)->pdgId();
-	Int_t Status = (*truth)->status();
-        bool isMuon = PDG_ID==13 && Status==23;
-        bool isAntiMuon = PDG_ID==-13 && Status==23;
-        bool isElectron = PDG_ID==11 && Status==23;
-        bool isAntiElectron = PDG_ID==-11 && Status==23;
+        bool isMuon =         (*truth).pdgId()==13;
+        bool isAntiMuon =     (*truth).pdgId()==-13;
+        bool isElectron =     (*truth).pdgId()==11;
+        bool isAntiElectron = (*truth).pdgId()==-11;
 
-        if(isMuon or isElectron)
+        bool isOutgoing =  ((*truth).status()==23);
+        bool isHigherPt1 = ((*truth).pt()*GeV > pt_l1);
+        bool isHigherPt2 = ((*truth).pt()*GeV > pt_l2);
+
+        if((isMuon or isElectron) && (isOutgoing || isHigherPt1) && (status_l1!=23) )
         {
             n_l1++;
-            pdgid_l1=PDG_ID;
-            e_l1=(*truth)->e()*GeV;
-            px_l1=(*truth)->px()*GeV;
-            py_l1=(*truth)->py()*GeV;
-            pz_l1=(*truth)->pz()*GeV,
-            pt_l1=(*truth)->pt()*GeV;
-            eta_l1=(*truth)->eta();
-            phi_l1=(*truth)->phi();
+            pdgid_l1=(*truth).pdgId();
+            status_l1=(*truth).status();
+            e_l1=(*truth).e()*GeV;
+            px_l1=(*truth).px()*GeV;
+            py_l1=(*truth).py()*GeV;
+            pz_l1=(*truth).pz()*GeV,
+            pt_l1=(*truth).pt()*GeV;
+            eta_l1=(*truth).eta();
+            phi_l1=(*truth).phi();
         }
-        else if(isAntiMuon or isAntiElectron)
+        else if((isAntiMuon or isAntiElectron) && (isOutgoing || isHigherPt2) && (status_l2!=23) )
         {
             n_l2++;
-            pdgid_l2=PDG_ID;
-            e_l2=(*truth)->e()*GeV;
-            px_l2=(*truth)->px()*GeV;
-            py_l2=(*truth)->py()*GeV;
-            pz_l2=(*truth)->pz()*GeV,
-            pt_l2=(*truth)->pt()*GeV;
-            eta_l2=(*truth)->eta();
-            phi_l2=(*truth)->phi();
+            pdgid_l2=(*truth).pdgId();
+            status_l2=(*truth).status();
+            e_l2=(*truth).e()*GeV;
+            px_l2=(*truth).px()*GeV;
+            py_l2=(*truth).py()*GeV;
+            pz_l2=(*truth).pz()*GeV,
+            pt_l2=(*truth).pt()*GeV;
+            eta_l2=(*truth).eta();
+            phi_l2=(*truth).phi();
         }
 
       }
 
    m_ll=sqrt(fabs(2*pt_l1*pt_l2*(cosh(eta_l1-eta_l2)-cos(phi_l1-phi_l2))));
 
-   vector<double> fill{n_l1,pdgid_l1,e_l1,px_l1,py_l1,pz_l1,pt_l1,eta_l1,phi_l1,n_l2,pdgid_l2,e_l2,px_l2,py_l2,pz_l2,pt_l2,eta_l2,phi_l2,m_ll};
+   vector<double> fill{n_l1,pdgid_l1,status_l1,e_l1,px_l1,py_l1,pz_l1,pt_l1,eta_l1,phi_l1,n_l2,pdgid_l2,status_l2,e_l2,px_l2,py_l2,pz_l2,pt_l2,eta_l2,phi_l2,m_ll};
 
    if(file.Contains("DM") && argc >= 6)
    {
@@ -149,6 +156,7 @@ int main(int argc, char* argv[])
    TFile *savefile = new TFile("events.root","RECREATE");
    events->Write();
 
+   /*
    TCanvas* can_var = 0;
 
    for(int i=0; i<eventVec.size(); i++)
@@ -156,6 +164,7 @@ int main(int argc, char* argv[])
        can_var = plotter(events,eventVec[i]);
        can_var->Write();
    }
+   */
 
    savefile->Close();
 
