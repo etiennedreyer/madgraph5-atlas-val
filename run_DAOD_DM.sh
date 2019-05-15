@@ -1,5 +1,4 @@
 #Set up the validation step
-cd source/MCVal
 setupATLAS
 asetup 20.7.3.4,AtlasDerivation,here
 
@@ -11,14 +10,15 @@ for channel in 'ee' 'mumu'; do
 
         tag="${channel}_${mass}_${coupling}_DM"
 
-        #Copy output EVNT.root to MCVal area
-        cp "../../run_${tag}/EVNT.root" "EVNT_${tag}.root"
+        cd "run_${tag}"
+        mkdir "DAOD"
+        cd "DAOD"
+        evnt="../../run_${tag}/EVNT/EVNT.root"
 
-        #Create DAOD_TRUTH0.TRUTH.root file from EVNT.root
-        Reco_tf.py --inputEVNTFile "EVNT_${tag}.root" --outputDAODFile TRUTH.root --reductionConf TRUTH0
+        #EVNT --> DAOD
+        Reco_tf.py --inputEVNTFile ${evnt} --outputDAODFile "${tag}.root" --reductionConf TRUTH0
 
-        #Move DAOD_TRUTH0.TRUTH.root to where MCVal wants it
-        mv DAOD_TRUTH0.TRUTH.root ../DAOD_TRUTH0_${tag}.TRUTH.root
+        cd ../../
 
     done
 done

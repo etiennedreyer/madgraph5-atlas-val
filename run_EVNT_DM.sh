@@ -18,11 +18,14 @@ for channel in 'ee' 'mumu'; do
         #Initialize work area
         mkdir "run_${tag}"
         cd "run_${tag}"
-        cp "../share/$control" "../share/$jobOptions" "../share/$param" .
+        mkdir "EVNT"
+        cd "EVNT"
+        cp "../../share/$control" "../../share/$jobOptions" "../../share/$param" .
 
         #Create EVNT file
         Generate_tf.py --ecmEnergy=13000. --maxEvents=10000 --runNumber=999999 --firstEvent=1 --randomSeed=123456 --outputEVNTFile=EVNT.root --jobConfig=${jobOptions}
 
-        cd ..
+        cd ../../
+
     done
 done
