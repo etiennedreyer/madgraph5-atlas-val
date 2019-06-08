@@ -95,9 +95,48 @@ int main(int argc, char* argv[])
 
 //      std::cout << "EVENT " << entry << std::endl;
 
-      //for(auto truth = mc_particle->begin(); truth!=mc_particle->end(); ++truth)
       for(auto truth : *mc_particle)
       {
+          bool isBSM = ((*truth).pdgId()==5000001);
+          bool hasTwoChildren = ((*truth).nChildren()==2);
+
+          if(isBSM)
+          {
+              auto lep1 = (*truth).child(0);
+
+              n_l1++;
+              pdgid_l1=(*lep1).pdgId();
+              status_l1=(*lep1).status();
+              e_l1=(*lep1).e()*GeV;
+              px_l1=(*lep1).px()*GeV;
+              py_l1=(*lep1).py()*GeV;
+              pz_l1=(*lep1).pz()*GeV,
+              pt_l1=(*lep1).pt()*GeV;
+              eta_l1=(*lep1).eta();
+              phi_l1=(*lep1).phi();
+
+              if(hasTwoChildren)
+              {
+                auto lep2 = (*truth).child(1);
+                n_l2++;
+                pdgid_l2=(*lep2).pdgId();
+                status_l2=(*lep2).status();
+                e_l2=(*lep2).e()*GeV;
+                px_l2=(*lep2).px()*GeV;
+                py_l2=(*lep2).py()*GeV;
+                pz_l2=(*lep2).pz()*GeV,
+                pt_l2=(*lep2).pt()*GeV;
+                eta_l2=(*lep2).eta();
+                phi_l2=(*lep2).phi();
+              }
+          }
+      }
+/*
+      for(auto truth : *mc_particle)
+      {
+
+        bool isDaughter = (*truth).parent() ? ((*truth).parent()->pdgId()==5000001) : false;
+        bool isPair = (*truth).parent() ? ((*truth).parent()->nChildren()==2) : false;
 	
         bool isMuon =         (*truth).pdgId()==13;
         bool isAntiMuon =     (*truth).pdgId()==-13;
@@ -108,7 +147,8 @@ int main(int argc, char* argv[])
         bool isHigherPt1 = ((*truth).pt()*GeV > pt_l1);
         bool isHigherPt2 = ((*truth).pt()*GeV > pt_l2);
 
-        if((isMuon or isElectron) && (isOutgoing || isHigherPt1) && (status_l1!=23) )
+        //if((isMuon or isElectron) && (isOutgoing || isHigherPt1) && (status_l1!=23)
+        if((isMuon or isElectron) && isDaughter && isPair)
         {
             n_l1++;
             pdgid_l1=(*truth).pdgId();
@@ -121,7 +161,8 @@ int main(int argc, char* argv[])
             eta_l1=(*truth).eta();
             phi_l1=(*truth).phi();
         }
-        else if((isAntiMuon or isAntiElectron) && (isOutgoing || isHigherPt2) && (status_l2!=23) )
+        //else if((isAntiMuon or isAntiElectron) && (isOutgoing || isHigherPt2) && (status_l2!=23) )
+        else if((isAntiMuon or isAntiElectron) && isDaughter && isPair)
         {
             n_l2++;
             pdgid_l2=(*truth).pdgId();
@@ -136,10 +177,10 @@ int main(int argc, char* argv[])
         }
 
       }
-
+*/
    m_ll=sqrt(fabs(2*pt_l1*pt_l2*(cosh(eta_l1-eta_l2)-cos(phi_l1-phi_l2))));
 
-   vector<double> fill{n_l1,pdgid_l1,status_l1,e_l1,px_l1,py_l1,pz_l1,pt_l1,eta_l1,phi_l1,n_l2,pdgid_l2,status_l2,e_l2,px_l2,py_l2,pz_l2,pt_l2,eta_l2,phi_l2,m_ll};
+   vector<double> fill{1.*n_l1,1.*pdgid_l1,1.*status_l1,e_l1,px_l1,py_l1,pz_l1,pt_l1,eta_l1,phi_l1,1.*n_l2,1.*pdgid_l2,1.*status_l2,e_l2,px_l2,py_l2,pz_l2,pt_l2,eta_l2,phi_l2,m_ll};
 
    if(file.Contains("DM") && argc >= 6)
    {
