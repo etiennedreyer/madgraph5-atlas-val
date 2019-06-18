@@ -36,7 +36,8 @@ int main(int argc, char* argv[])
    // Initialise the environment for xAOD reading:
    RETURN_CHECK( APP_NAME, xAOD::Init( APP_NAME ) );
 
-   TString file = argc > 1 ? string(argv[1]) : "DAOD_TRUTH0.TRUTH.root";
+   TString file         = argc > 1 ? string(argv[1]) : "DAOD_TRUTH0.TRUTH.root";
+   TString saveFileName = argc > 6 ? string(argv[7]) + "/events.root" : "events.root";
 
    // Create a TChain with the input file(s):
    TChain chain( "CollectionTree" );
@@ -155,7 +156,7 @@ int main(int argc, char* argv[])
 
    }
 
-   TFile *savefile = new TFile("events.root","RECREATE");
+   TFile *saveFile = new TFile(saveFileName,"RECREATE");
    events->Write();
 
    /*
@@ -168,7 +169,7 @@ int main(int argc, char* argv[])
    }
    */
 
-   savefile->Close();
+   saveFile->Close();
 
    // Return gracefully:
    return 0;
