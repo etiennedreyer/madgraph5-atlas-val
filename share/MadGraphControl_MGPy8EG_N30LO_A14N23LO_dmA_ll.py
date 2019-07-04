@@ -79,6 +79,8 @@ else:
             newcard.write('   10 %e # gVl11 \n'%(gVl11))
         elif '# gVl22' in line:
             newcard.write('   11 %e # gVl22 \n'%(gVl22))
+        elif '# gVl33' in line:
+            newcard.write('   12 %e # gVl33 \n'%(gVl33))
         elif '# gAd11' in line:
             newcard.write('   13 %e # gAd11 \n'%(gAd11))
         elif '# gAu11' in line:
@@ -95,6 +97,8 @@ else:
             newcard.write('   19 %e # gAl11 \n'%(gAl11))
         elif '# gAl22' in line:
             newcard.write('   20 %e # gAl22 \n'%(gAl22))
+        elif '# gAl33' in line:
+            newcard.write('   21 %e # gAl33 \n'%(gAl33))
         elif ' MY1 ' in line:
             newcard.write('   5000001 %e # MY1 \n'%(MY1))
         elif 'DECAY 5000001' in line :
