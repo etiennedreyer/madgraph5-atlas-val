@@ -42,7 +42,7 @@ source /project/atlas/Tier3/AtlasUserSiteSetup.sh
 export ALRB_testPath=",,,,"
 export ALRB_CONT_SWTYPE="singularity"
 export ALRB_lcgenvVersion="HEAD"
-export ALRB_CONT_RUNPAYLOAD="source ${1}/run_${2}_batch.sh ${3} ${4}"
+export ALRB_CONT_RUNPAYLOAD="source ${1}/run_${2}_batch.sh ${3} ${4} ${5} ${6} ${7} ${8} ${9}"
 export ALRB_CONT_CMDOPTS=" -B /project:/project -B /scratch:/scratch"
 export ALRB_CONT_PRESETUP="hostname -f; date; id -a"
 export ALRB_localConfigDir="/project/atlas/Tier3/cedar"

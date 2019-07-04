@@ -37,7 +37,7 @@ int main(int argc, char* argv[])
    RETURN_CHECK( APP_NAME, xAOD::Init( APP_NAME ) );
 
    TString file         = argc > 1 ? string(argv[1]) : "DAOD_TRUTH0.TRUTH.root";
-   TString saveFileName = argc > 6 ? string(argv[7]) + "/events.root" : "events.root";
+   TString saveFileName = argc > 7 ? string(argv[7]) + "/events.root" : "events.root";
 
    // Create a TChain with the input file(s):
    TChain chain( "CollectionTree" );
