@@ -53,6 +53,12 @@ for channel in 'ee'; do #'mumu'; do
             mediatorTypeString="axial"
         fi
 
+        ####################
+	#You need to do:
+	#    git clone git@github.com:LHC-DMWG/DarkMatterWidthCalculation.git
+	# for the following calculation!
+	####################
+
         #echo "python DarkMatterWidthCalculation/wCalc.py --type ${mediatorTypeString} --gQ ${gQ} --gL ${gL} --gDM 1 --mMed ${mMed} --mDM ${mDM}"
 
         widthAlt="$(python DarkMatterWidthCalculation/wCalc.py --type ${mediatorTypeString} --gQ ${gQ} --gL ${gL} --gDM 1 --mMed ${mMed} --mDM ${mDM})"
